@@ -1,0 +1,27 @@
+# Hospedagens Apache/LiteSpeed (Hostinger, Locaweb, HostGator) leem este arquivo.
+Options -Indexes
+AddType image/webp .webp
+AddType font/woff2 .woff2
+
+# Envia todo acesso para HTTPS (o certificado SSL precisa estar ativo).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+</IfModule>
+
+# Bloqueia arquivos ocultos e de rascunho.
+<FilesMatch "(^\.|\.(md|log|bak)$)">
+  Require all denied
+</FilesMatch>
